@@ -425,6 +425,30 @@ export const NAMES: Record<string, NamePool> = {
       Rivas, Blanco, Moreno, Herrera, Ramos, Vargas, Álvarez, Jiménez, Marcano, Rondón, Briceño, Salazar, Chacón,
       Villarroel, Guerrero, Montilla`),
   },
+  // English, Afrikaans, Nguni and Sotho-Tswana names, plus the Indian and Cape communities.
+  ZA: {
+    male: list(`Sipho, Thabo, Themba, Bongani, Mandla, Sibusiso, Tshepo, Kagiso, Lethabo, Musa, Andile, Siyabonga,
+      Lwazi, Kabelo, Mpho, Tumelo, Sizwe, Johan, Pieter, Willem, Hendrik, Jacques, Riaan, Francois, Gerhard,
+      Ruan, David, Michael, Jason, Ryan, Craig, Brandon, Yusuf, Rajen`),
+    female: list(`Nomvula, Thandiwe, Lerato, Palesa, Zanele, Nandi, Ayanda, Busisiwe, Nokuthula, Precious, Refilwe,
+      Naledi, Mbali, Lindiwe, Zinhle, Boitumelo, Amahle, Dineo, Annelie, Marietjie, Elmarie, Liezel, Anke, Chantelle,
+      Michelle, Nicole, Megan, Tamara, Bianca, Charmaine, Fatima, Kavitha`),
+    family: list(`Nkosi, Dlamini, Ndlovu, Khumalo, Mthembu, Zulu, Sithole, Mahlangu, Mokoena, Mofokeng, Molefe, Mabaso,
+      Ngcobo, Buthelezi, Shabalala, Radebe, Cele, Gumede, Mkhize, Nxumalo, Botha, Van der Merwe, Pretorius,
+      Venter, Nel, Smit, Du Plessis, Coetzee, Fourie, Steyn, Jacobs, Naidoo, Pillay, Govender, Moodley, Smith,
+      Williams, Adams, Petersen, Hendricks, Abrahams`),
+  },
+  // Many Indonesians have a single name; the "family" pool holds common second names and Batak clan names.
+  ID: {
+    male: list(`Budi, Agus, Andi, Dedi, Eko, Hendra, Joko, Rudi, Wahyu, Yusuf, Rizky, Fajar, Arif, Bayu, Dimas,
+      Fikri, Gilang, Hadi, Irfan, Teguh, Bambang, Slamet, Adi, Reza, Ahmad, Muhammad, Ilham, Aditya, Bagus, Dwi`),
+    female: list(`Siti, Dewi, Sri, Rina, Ayu, Putri, Indah, Fitri, Wulan, Nur, Ratna, Yuliana, Rahma, Anisa, Kartika,
+      Novita, Mega, Diah, Intan, Maya, Nadia, Citra, Aulia, Dian, Endang, Ani, Sari, Tari, Lestari, Wati`),
+    family: list(`Santoso, Wijaya, Saputra, Hidayat, Kusuma, Pratama, Setiawan, Gunawan, Susanto, Nugroho, Hartono,
+      Siregar, Nasution, Harahap, Simanjuntak, Situmorang, Sihombing, Lubis, Hutagalung, Pangaribuan, Sinaga,
+      Tanjung, Purnomo, Wibowo, Suryadi, Halim, Salim, Rahardjo, Utomo, Sugiarto, Firmansyah, Ramadhan, Permana,
+      Hakim, Syahputra, Kurniawan, Hasibuan, Manurung, Tambunan, Prasetyo`),
+  },
 };
 
 // ---------------------------------------------------------------------------- China (hanzi, pinyin)
@@ -659,3 +683,75 @@ export const SA_FAMILY = pairs(`القحطاني Al-Qahtani, العتيبي Al-O
   الدوسري Al-Dosari, الحربي Al-Harbi, الزهراني Al-Zahrani, المطيري Al-Mutairi, العنزي Al-Anazi, الشمري Al-Shammari,
   السبيعي Al-Subaie, العمري Al-Omari, السهلي Al-Sahli, البقمي Al-Buqami, الرشيدي Al-Rashidi, الجهني Al-Juhani,
   الأحمدي Al-Ahmadi, المالكي Al-Malki, الخالدي Al-Khalidi, الفيفي Al-Faifi, السلمي Al-Sulami, التميمي Al-Tamimi`);
+
+// ---------------------------------------------------------------------------- Hong Kong (Traditional Chinese, Cantonese romanisation)
+
+export const HK_FAMILY = pairs(`陳 Chan, 李 Lee, 張 Cheung, 黃 Wong, 何 Ho, 林 Lam, 梁 Leung, 劉 Lau, 吳 Ng, 鄭 Cheng,
+  王 Wong, 楊 Yeung, 麥 Mak, 郭 Kwok, 周 Chow, 謝 Tse, 曾 Tsang, 羅 Law, 葉 Yip, 蔡 Choi, 鄧 Tang, 馮 Fung, 胡 Wu,
+  余 Yu, 蕭 Siu, 盧 Lo, 許 Hui, 譚 Tam, 潘 Poon, 馬 Ma`);
+export const HK_GIVEN = {
+  male: pairs(`大文 Tai-man, 家明 Ka-ming, 志強 Chi-keung, 偉文 Wai-man, 國華 Kwok-wah, 俊傑 Chun-kit, 子軒 Tsz-hin,
+    浩然 Ho-yin, 嘉豪 Ka-ho, 志偉 Chi-wai, 建華 Kin-wah, 永康 Wing-hong, 文傑 Man-kit, 振邦 Chun-pong, 卓賢 Cheuk-yin,
+    天佑 Tin-yau, 冠霖 Koon-lam, 柏然 Pak-yin, 家樂 Ka-lok, 錦輝 Kam-fai`),
+  female: pairs(`美玲 Mei-ling, 嘉欣 Ka-yan, 詠詩 Wing-sze, 慧敏 Wai-man, 雅婷 Nga-ting, 曉彤 Hiu-tung, 凱琳 Hoi-lam,
+    綺雯 Yee-man, 淑儀 Suk-yee, 麗華 Lai-wah, 佩儀 Pui-yee, 穎欣 Wing-yan, 芷晴 Tsz-ching, 樂瑤 Lok-yiu, 嘉慧 Ka-wai,
+    婉婷 Yuen-ting, 秀英 Sau-ying, 碧珊 Pik-shan, 靜儀 Ching-yee, 小梅 Siu-mui`),
+};
+/** English first names that many Hong Kongers and Chinese Singaporeans and Malaysians use alongside their Chinese name. */
+export const ENGLISH_GIVEN = {
+  male: list(`Peter, Michael, David, Kelvin, Jason, Eric, Raymond, Kenneth, Alan, Calvin, Ivan, Ryan, Vincent, Edmund`),
+  female: list(`Mandy, Karen, Winnie, Carmen, Joyce, Vivian, Michelle, Cherry, Irene, Gloria, Fiona, Queenie, Rachel, Grace`),
+};
+
+// ---------------------------------------------------------------------------- Taiwan (Traditional Chinese, passport Wade–Giles)
+
+export const TW_FAMILY = pairs(`陳 Chen, 林 Lin, 黃 Huang, 張 Chang, 李 Lee, 王 Wang, 吳 Wu, 劉 Liu, 蔡 Tsai, 楊 Yang,
+  許 Hsu, 鄭 Cheng, 謝 Hsieh, 郭 Kuo, 洪 Hung, 曾 Tseng, 邱 Chiu, 廖 Liao, 賴 Lai, 周 Chou, 蘇 Su, 葉 Yeh, 莊 Chuang,
+  呂 Lu, 江 Chiang`);
+export const TW_GIVEN = {
+  male: pairs(`志明 Chih-ming, 俊傑 Chun-chieh, 建宏 Chien-hung, 家豪 Chia-hao, 冠宇 Kuan-yu, 宗翰 Tsung-han,
+    承恩 Cheng-en, 柏翰 Po-han, 宇翔 Yu-hsiang, 彥廷 Yen-ting, 志豪 Chih-hao, 文雄 Wen-hsiung, 國華 Kuo-hua,
+    明哲 Ming-che, 信宏 Hsin-hung, 品睿 Pin-jui, 冠廷 Kuan-ting, 嘉宏 Chia-hung, 俊宏 Chun-hung, 偉成 Wei-cheng`),
+  female: pairs(`淑芬 Shu-fen, 美玲 Mei-ling, 雅婷 Ya-ting, 怡君 Yi-chun, 欣怡 Hsin-yi, 佳穎 Chia-ying, 詩涵 Shih-han,
+    宜蓁 Yi-chen, 品妍 Pin-yen, 雅雯 Ya-wen, 淑惠 Shu-hui, 麗華 Li-hua, 秀英 Hsiu-ying, 美惠 Mei-hui, 佩珊 Pei-shan,
+    郁婷 Yu-ting, 思妤 Szu-yu, 婉婷 Wan-ting, 靜怡 Ching-yi, 惠君 Hui-chun`),
+};
+
+// ---------------------------------------------------------------------------- Thailand (Thai, RTGS-style romanisation)
+
+export const TH_GIVEN = {
+  male: pairs(`สมชาย Somchai, สมศักดิ์ Somsak, ประเสริฐ Prasert, วิชัย Wichai, สุรชัย Surachai, ธนากร Thanakon,
+    ณัฐพล Natthaphon, กิตติ Kitti, อนุชา Anucha, ชัยวัฒน์ Chaiwat, ธีรพงษ์ Thiraphong, ปิยะ Piya, วีระ Wira,
+    สุทธิพงษ์ Sutthiphong, พงศกร Phongsakon, อภิชาติ Aphichat, ศุภชัย Supachai, เอกชัย Ekkachai, ภานุวัฒน์ Phanuwat,
+    ธนพล Thanaphon`),
+  female: pairs(`สมหญิง Somying, มาลี Mali, สุดารัตน์ Sudarat, กาญจนา Kanchana, นภา Napha, ปราณี Pranee, วิไล Wilai,
+    อรุณี Arunee, ศิริพร Siriporn, จันทร์เพ็ญ Chanphen, พิมพ์ชนก Phimchanok, ณัฐธิดา Natthida, กมลชนก Kamonchanok,
+    สุภาพร Supaporn, รัตนา Rattana, อัญชลี Anchalee, วรรณา Wanna, ธิดารัตน์ Thidarat, ปิยะนุช Piyanut, เบญจวรรณ Benjawan`),
+};
+export const TH_FAMILY = pairs(`ใจดี Jaidee, ศรีสุข Srisuk, สุขสวัสดิ์ Suksawat, วงศ์สวัสดิ์ Wongsawat, แสงทอง Saengthong,
+  ทองดี Thongdee, บุญมา Boonma, รัตนพันธ์ Rattanaphan, ศักดิ์สิทธิ์ Saksit, พงษ์พานิช Phongphanit, จันทร์แก้ว Chankaeo,
+  สุวรรณรัตน์ Suwannarat, ชัยมงคล Chaimongkol, แก้วมณี Kaewmanee, ประเสริฐสุข Prasertsuk, มั่นคง Mankhong,
+  เจริญผล Charoenphon, ศรีวงศ์ Sriwong, กิตติศักดิ์ Kittisak, สมบูรณ์ Somboon`);
+
+// ---------------------------------------------------------------------------- Singapore and Malaysia (Chinese, Malay, Indian)
+
+export const SEA_CHINESE_FAMILY = list(`Tan, Lim, Lee, Ng, Ong, Wong, Goh, Chua, Chan, Koh, Teo, Ang, Yeo, Tay, Ho, Low,
+  Toh, Sim, Chong, Chia, Seah, Lau, Leong, Foo, Khoo, Yap, Teh, Cheah, Liew, Loh`);
+export const SEA_CHINESE_GIVEN = {
+  male: list(`Wei Ming, Jun Jie, Kok Leong, Chee Keong, Boon Huat, Wei Jie, Zhi Hao, Jia Hao, Kian Seng, Eng Hock,
+    Yong Sheng, Kah Wai, Jun Hao, Wei Liang, Teck Soon, Hock Seng, Kai Xiang, Choon Hwee`),
+  female: list(`Mei Ling, Hui Min, Xin Yi, Li Ting, Siew Lan, Pei Shan, Jia Yi, Shu Fen, Wei Ling, Hui Ling, Kar Mun,
+    Yee Ling, Siew Mei, Li Na, Xiu Ying, Pei Wen, Shi Min, Jing Wen`),
+};
+export const MALAY_GIVEN = {
+  male: list(`Ahmad, Muhammad, Ismail, Hafiz, Faizal, Azman, Hakim, Rizal, Syafiq, Amirul, Hairul, Zulkifli, Nazri,
+    Firdaus, Aiman, Danial, Irfan, Khairul, Shahrul, Hassan, Ibrahim, Yusof, Osman, Rahman, Hamid, Abdullah`),
+  female: list(`Aisyah, Nurul Ain, Siti Aminah, Farah, Nadia, Zainab, Aminah, Hidayah, Syafiqah, Nur Izzati, Aina,
+    Sofea, Amira, Liyana, Hafizah, Rosnah, Norazlina, Faridah, Salmah, Zarina`),
+};
+export const TAMIL_GIVEN = {
+  male: list(`Rajesh, Suresh, Kumar, Ganesh, Muthu, Ravi, Arjun, Vijay, Karthik, Siva, Prakash, Anand, Raman, Selvam,
+    Murugan, Bala, Dinesh, Saravanan, Subramaniam, Krishnan`),
+  female: list(`Priya, Kavitha, Lakshmi, Devi, Meena, Anitha, Shanthi, Vani, Revathi, Malar, Geetha, Sangeetha, Nirmala,
+    Divya, Thilaga`),
+};

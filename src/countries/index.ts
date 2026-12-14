@@ -26,14 +26,21 @@ import { pk } from './pk';
 import { ph } from './ph';
 import { ng } from './ng';
 import { ve } from './ve';
+import { hk } from './hk';
+import { tw } from './tw';
+import { sg } from './sg';
+import { my } from './my';
+import { th } from './th';
+import { id } from './id';
+import { za } from './za';
 import { BASIC } from './basic';
 
 export const COUNTRIES: CountryModule[] = [
   gb,
   ...EUROZONE, gr, hr, lu, ee, sk,
   ch, pl, no, se, tr, ua, by, ru,
-  ae, sa, il, ir, ng,
-  ...ASIA_PACIFIC, kr, pk, ph,
+  ae, sa, il, ir, ng, za,
+  ...ASIA_PACIFIC, kr, pk, ph, hk, tw, sg, my, th, id,
   ...AMERICAS.slice(0, 1), ca, ...AMERICAS.slice(1), ve,
   ...BASIC,
 ];

@@ -8,6 +8,10 @@ import { irdValid, nzAccountValid, tfnValid, cnIdCheck } from '../src/countries/
 import { innPersonalValid, iranNationalCodeValid, ruAccountValid } from '../src/countries/russia-iran';
 import { abaValid, cpfValid } from '../src/countries/americas';
 import { nubanCheck } from '../src/countries/ng';
+import { hkidCheck } from '../src/countries/hk';
+import { nricCheck } from '../src/countries/sg';
+import { twIdCheck } from '../src/countries/tw';
+import { thaiIdCheck } from '../src/countries/th';
 
 const require = createRequire(import.meta.url);
 const oracle = require('uk-modulus-checking');
@@ -186,6 +190,80 @@ describe('basic tier', () => {
       const [y, m, d] = p.dateOfBirth.split('-');
       expect(kt.slice(0, 6)).toBe(d + m + y.slice(2));
       expect(kt[9]).toBe(y.startsWith('19') ? '9' : '0');
+    }
+  });
+});
+
+describe('batch 5 identifiers', () => {
+  const sample = (code: string) => Array.from({ length: 300 }, (_, i) => generatePersona(code, {}, i));
+  const yymmdd = (p: Persona) => p.dateOfBirth.slice(2).replace(/-/g, '');
+
+  it('HK HKID check digit', () => {
+    for (const p of sample('HK')) {
+      const m = field(p, 'HKID').match(/^([A-Z]{1,2})(\d{6})\(([0-9A])\)$/)!;
+      expect(m, field(p, 'HKID')).toBeTruthy();
+      expect(hkidCheck(m[1], m[2])).toBe(m[3]);
+    }
+  });
+
+  it('HK addresses have neither a postcode nor a PO box', () => {
+    for (const p of sample('HK')) expect(p.address.structured.PstCd ?? p.address.structured.PstBx).toBeUndefined();
+  });
+
+  it('SG NRIC: S before 2000, T from 2000 (with the birth year), valid check letter', () => {
+    for (const p of sample('SG')) {
+      const nric = field(p, 'NRIC');
+      const prefix = Number(p.dateOfBirth.slice(0, 4)) >= 2000 ? 'T' : 'S';
+      expect(nric[0]).toBe(prefix);
+      if (prefix === 'T') expect(nric.slice(1, 3)).toBe(p.dateOfBirth.slice(2, 4));
+      expect(nricCheck(prefix, nric.slice(1, 8))).toBe(nric[8]);
+    }
+  });
+
+  it('ZA ID encodes birth date and gender, and passes Luhn', () => {
+    for (const p of sample('ZA')) {
+      const id = field(p, 'South African ID');
+      expect(id).toMatch(/^\d{13}$/);
+      expect(id.slice(0, 6)).toBe(yymmdd(p));
+      expect(Number(id.slice(6, 10)) >= 5000).toBe(p.gender === 'male');
+      expect(id.slice(10, 12)).toBe('08');
+      expect(luhnValid(id)).toBe(true);
+    }
+  });
+
+  it('TW national ID encodes gender and passes the checksum', () => {
+    for (const p of sample('TW')) {
+      const id = field(p, 'National ID');
+      expect(id).toMatch(/^[A-Z][12]\d{8}$/);
+      expect(id[1]).toBe(p.gender === 'male' ? '1' : '2');
+      expect(twIdCheck(id[0], id.slice(1, 9))).toBe(Number(id[9]));
+    }
+  });
+
+  it('TH citizen ID check digit', () => {
+    for (const p of sample('TH')) {
+      const id = digits(field(p, 'Thai national ID'));
+      expect(id).toHaveLength(13);
+      expect(thaiIdCheck(id.slice(0, 12))).toBe(Number(id[12]));
+    }
+  });
+
+  it('MY MyKad encodes birth date and gender', () => {
+    for (const p of sample('MY')) {
+      const mykad = field(p, 'MyKad');
+      expect(mykad).toMatch(/^\d{6}-\d{2}-\d{4}$/);
+      expect(mykad.slice(0, 6)).toBe(yymmdd(p));
+      expect(Number(mykad[13]) % 2 === 1).toBe(p.gender === 'male');
+    }
+  });
+
+  it('ID NIK encodes birth date, with 40 added to the day for women', () => {
+    for (const p of sample('ID')) {
+      const nik = field(p, 'NIK');
+      expect(nik).toMatch(/^\d{16}$/);
+      const [y, m, d] = p.dateOfBirth.split('-');
+      const day = Number(d) + (p.gender === 'female' ? 40 : 0);
+      expect(nik.slice(6, 12)).toBe(String(day).padStart(2, '0') + m + y.slice(2));
     }
   });
 });

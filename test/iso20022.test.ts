@@ -41,7 +41,8 @@ describe('postalAddress', () => {
 });
 
 // null: the country has no postcodes (UAE), so a PO box is required instead.
-const POSTCODE: Record<string, RegExp | null> = {
+// 'none': neither postcodes nor PO boxes are used in ordinary addresses (Hong Kong).
+const POSTCODE: Record<string, RegExp | null | 'none'> = {
   AE: null,
   GB: /^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/,
   DE: /^\d{5}$/, FR: /^\d{5}$/, ES: /^\d{5}$/, IT: /^\d{5}$/, FI: /^\d{5}$/, MX: /^\d{5}$/, US: /^\d{5}$/,
@@ -67,6 +68,8 @@ const POSTCODE: Record<string, RegExp | null> = {
   TN: /^\d{4}$/, YE: null,
   CR: /^\d{5}$/, DO: /^\d{5}$/, SV: /^\d{4}$/, GT: /^\d{5}$/, NI: /^\d{5}$/, LC: null, VG: /^VG\d{4}$/,
   MN: /^\d{5}$/, TL: null,
+  // Non-IBAN Asia-Pacific and Africa
+  HK: 'none', SG: /^\d{6}$/, TW: /^\d{6}$/, TH: /^\d{5}$/, MY: /^\d{5}$/, ID: /^\d{5}$/, ZA: /^\d{4}$/,
 };
 
 describe.each(COUNTRIES.map((c) => c.code))('%s structured address', (code) => {
@@ -94,7 +97,10 @@ describe.each(COUNTRIES.map((c) => c.code))('%s structured address', (code) => {
     const format = POSTCODE[code];
     expect(format).toBeDefined();
     for (const { address } of personas) {
-      if (format === null) {
+      if (format === 'none') {
+        expect(address.structured.PstCd).toBeUndefined();
+        expect(address.structured.PstBx).toBeUndefined();
+      } else if (format === null) {
         expect(address.structured.PstCd).toBeUndefined();
         expect(address.structured.PstBx).toMatch(/^\d+$/);
       } else expect(address.structured.PstCd).toMatch(format);

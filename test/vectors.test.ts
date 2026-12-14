@@ -21,6 +21,10 @@ import { rrnCheck } from '../src/countries/kr';
 import { nubanCheck } from '../src/countries/ng';
 import { rifCheck } from '../src/countries/ve';
 import { hijriDate } from '../src/countries/sa';
+import { hkidCheck } from '../src/countries/hk';
+import { nricCheck } from '../src/countries/sg';
+import { twIdCheck } from '../src/countries/tw';
+import { thaiIdCheck } from '../src/countries/th';
 
 describe('shared algorithms', () => {
   it('Luhn', () => expect(luhnValid('79927398713')).toBe(true));
@@ -110,4 +114,15 @@ describe('batch 4 national checks', () => {
   });
   it('VE RIF (python-stdnum example)', () => expect(rifCheck('11470283')).toBe('4'));
   it('SA Hijri date of birth', () => expect(hijriDate('1985-06-01')).toMatch(/Ramadan 12, 1405 AH/));
+});
+
+describe('batch 5 national checks', () => {
+  it('HK HKID (A123456(3))', () => expect(hkidCheck('A', '123456')).toBe('3'));
+  it('SG NRIC (S1234567D)', () => expect(nricCheck('S', '1234567')).toBe('D'));
+  it('TW national ID (A123456789)', () => expect(twIdCheck('A', '12345678')).toBe(9));
+  it('ZA ID number (python-stdnum example, Luhn)', () => expect(luhnValid('7503305044089')).toBe(true));
+  it('TH citizen ID (python-stdnum examples)', () => {
+    expect(thaiIdCheck('310060044563')).toBe(5);
+    expect(thaiIdCheck('110170020703')).toBe(0);
+  });
 });

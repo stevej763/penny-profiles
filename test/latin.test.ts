@@ -45,5 +45,5 @@ describe('latinise details', () => {
 });
 
 it('detects every native-script country', () => {
-  expect([...NATIVE_SCRIPT].sort()).toEqual(['AE', 'BY', 'CN', 'GR', 'IL', 'IR', 'JP', 'KR', 'RU', 'SA', 'UA']);
+  expect([...NATIVE_SCRIPT].sort()).toEqual(['AE', 'BY', 'CN', 'GR', 'HK', 'IL', 'IR', 'JP', 'KR', 'RU', 'SA', 'TH', 'TW', 'UA']);
 });
