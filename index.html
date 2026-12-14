@@ -7,67 +7,177 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <header class="masthead">
-      <p class="wordmark">Penny Profiles <span>Test personas</span></p>
-      <p class="disclaimer">Random Test data only: these are fictional people and details, never use for real payments</p>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">P</span>
+          <span class="brand-name">Penny Profiles</span>
+          <span class="test-badge">
+            <i data-icon="alert"></i>
+            <span class="long">Test data only. Every person here is fictional.</span>
+            <span class="short">Test data</span>
+          </span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="railToggle" class="btn secondary rail-toggle" aria-controls="rail" aria-expanded="false" aria-label="Recent personas">
+            <i data-icon="clock"></i><span class="btn-text">Recent</span><span class="count" id="historyCount">0</span>
+          </button>
+          <button type="button" id="exportOpen" class="btn secondary export-open" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">
+            <i data-icon="download"></i>Export a batch
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main class="layout">
-      <aside class="controls">
-        <form id="controls">
-          <label>Country
-            <select id="country"></select>
-          </label>
-          <label>Gender
-            <select id="gender">
-              <option value="any">Any</option>
-              <option value="female">Female</option>
-              <option value="male">Male</option>
-            </select>
-          </label>
-          <label>Bank
-            <select id="bank"></select>
-          </label>
-          <div class="row">
-            <label>Min age <input id="minAge" type="number" min="16" max="100" value="18" /></label>
-            <label>Max age <input id="maxAge" type="number" min="16" max="100" value="80" /></label>
+    <form id="controls" class="genbar">
+      <div class="wrap genbar-inner">
+        <div class="field field-country">
+          <span class="label" id="countryLabel">Country</span>
+          <div class="combo">
+            <button type="button" id="country" class="control combo-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="countryPop" aria-labelledby="countryLabel country"></button>
+            <div class="combo-pop" id="countryPop" hidden>
+              <input id="countrySearch" class="control" type="text" role="combobox" aria-autocomplete="list" aria-controls="countryList" aria-expanded="true" aria-label="Search countries by name, code or currency" placeholder="Search name, code or currency" autocomplete="off" spellcheck="false" />
+              <ul id="countryList" role="listbox" aria-label="Countries"></ul>
+            </div>
           </div>
-          <label class="switch">
-            <input id="latinOnly" type="checkbox" />
-            <span>Latin script only<span class="hint">Romanise names and addresses written in other scripts</span></span>
-          </label>
-          <label>Seed
-            <input id="seed" type="text" inputmode="numeric" placeholder="Random" />
-            <span class="hint">Enter a seed to reproduce a persona</span>
-          </label>
-          <button type="submit" class="primary">Generate persona</button>
-        </form>
+        </div>
+        <button type="button" id="filtersToggle" class="icon-btn bordered filters-toggle" aria-controls="filters" aria-expanded="false" aria-label="Filters">
+          <i data-icon="sliders"></i>
+        </button>
 
-        <section class="batch">
-          <h2>Export a batch</h2>
-          <div class="row">
-            <label>Count <input id="batchCount" type="number" min="1" max="5000" value="100" /></label>
-            <label>Scope
-              <select id="batchScope">
-                <option value="country">This country</option>
-                <option value="all">All countries</option>
-              </select>
-            </label>
+        <div id="filters" class="filters">
+          <div class="sheet-head">
+            <h2>Filters</h2>
+            <button type="button" class="icon-btn" id="filtersClose" aria-label="Close filters"><i data-icon="x"></i></button>
           </div>
-          <div class="row">
-            <button type="button" id="exportCsv">Download CSV</button>
-            <button type="button" id="exportJson">Download JSON</button>
+          <label class="field field-bank">
+            <span class="label">Bank</span>
+            <span class="select-wrap"><select id="bank" class="control"></select><i data-icon="chevron"></i></span>
+          </label>
+          <div class="field">
+            <span class="label" id="genderLabel">Gender</span>
+            <div id="gender" class="seg" role="group" aria-labelledby="genderLabel">
+              <button type="button" data-gender="any" aria-pressed="true">Any</button>
+              <button type="button" data-gender="female" aria-pressed="false">Female</button>
+              <button type="button" data-gender="male" aria-pressed="false">Male</button>
+            </div>
+          </div>
+          <div class="field" role="group" aria-labelledby="ageLabel">
+            <span class="label" id="ageLabel">Age</span>
+            <div class="age">
+              <input id="minAge" class="control" type="number" min="16" max="100" value="18" aria-label="Minimum age" />
+              <span>to</span>
+              <input id="maxAge" class="control" type="number" min="16" max="100" value="80" aria-label="Maximum age" />
+            </div>
+          </div>
+          <label class="field field-seed">
+            <span class="label">Seed</span>
+            <input id="seed" class="control" type="text" inputmode="numeric" placeholder="Random" autocomplete="off" />
+          </label>
+          <button type="button" class="btn primary sheet-done" id="filtersDone">Done</button>
+        </div>
+
+        <button type="submit" class="btn primary generate"><i data-icon="refresh"></i>Generate <kbd>G</kbd></button>
+      </div>
+    </form>
+
+    <div class="wrap main">
+      <section id="persona" class="content" aria-live="polite"></section>
+
+      <aside id="rail" class="rail" aria-label="Recent personas" hidden>
+        <section class="card rail-card">
+          <div class="rail-head">
+            <h2>Recent</h2>
+            <div class="rail-head-actions">
+              <button type="button" id="historyClear" class="text-btn">Clear</button>
+              <button type="button" id="railClose" class="icon-btn" aria-label="Hide recent personas"><i data-icon="x"></i></button>
+            </div>
+          </div>
+          <ol id="history"></ol>
+          <p class="empty" id="historyEmpty" hidden>No personas yet.</p>
+          <div class="rail-foot">
+            <button type="button" id="exportOpenSheet" class="btn secondary" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><i data-icon="download"></i>Export a batch</button>
           </div>
         </section>
-
-        <section class="history">
-          <h2>Recent personas</h2>
-          <ol id="history"></ol>
+        <section class="card keys" aria-labelledby="keysTitle">
+          <h2 id="keysTitle">Keyboard</h2>
+          <dl>
+            <dt><kbd>G</kbd></dt><dd>Generate a new persona</dd>
+            <dt><kbd>/</kbd></dt><dd>Search countries</dd>
+            <dt><kbd>J</kbd></dt><dd>Copy JSON</dd>
+            <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Copy account fields</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Close list or drawer</dd>
+          </dl>
         </section>
       </aside>
+    </div>
 
-      <section id="persona" class="persona" aria-live="polite"></section>
-    </main>
+    <div class="actionbar">
+      <button type="button" class="btn secondary" id="barCopyJson"><i data-icon="braces"></i>Copy JSON</button>
+      <button type="submit" form="controls" class="btn primary"><i data-icon="refresh"></i>Generate another</button>
+    </div>
+
+    <div id="scrim" class="scrim" hidden></div>
+    <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawerTitle">Export a batch</h2>
+          <p>Uses the filters you have set. Every persona gets a fresh seed.</p>
+        </div>
+        <button type="button" class="icon-btn" id="drawerClose" aria-label="Close export"><i data-icon="x"></i></button>
+      </div>
+      <div class="drawer-body">
+        <section class="drawer-section">
+          <label class="label" for="batchCount">How many</label>
+          <div class="count-row">
+            <input id="batchCount" class="control" type="number" min="1" max="5000" value="100" />
+            <div class="pills" role="group" aria-label="Quick picks">
+              <button type="button" data-count="10" aria-pressed="false">10</button>
+              <button type="button" data-count="100" aria-pressed="true">100</button>
+              <button type="button" data-count="1000" aria-pressed="false">1,000</button>
+              <button type="button" data-count="5000" aria-pressed="false">5,000 max</button>
+            </div>
+          </div>
+        </section>
+        <fieldset class="drawer-section" id="batchScope">
+          <legend class="label">Countries</legend>
+          <label class="radio-card">
+            <input type="radio" name="scope" value="country" checked />
+            <span><b id="scopeCountry">This country only</b><span>Keeps your bank choice</span></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="scope" value="all" />
+            <span><b id="scopeAll">All countries</b><span>In turn, any bank</span></span>
+          </label>
+          <p class="filters-note" id="filtersNote"></p>
+        </fieldset>
+        <fieldset class="drawer-section">
+          <legend class="label">Format</legend>
+          <label class="radio-card">
+            <input type="radio" name="format" value="csv" checked />
+            <span><b>CSV</b><span>One row each, opens in Excel with every script intact</span></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="format" value="json" />
+            <span><b>JSON</b><span>Full persona objects, as Copy JSON gives</span></span>
+          </label>
+        </fieldset>
+        <section class="drawer-section">
+          <h3 class="label" id="previewTitle">Preview</h3>
+          <div class="table-wrap">
+            <table aria-labelledby="previewTitle">
+              <thead><tr><th scope="col">Name and bank</th><th scope="col">Country code</th><th scope="col">Account</th></tr></thead>
+              <tbody id="preview"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn secondary" id="drawerCancel">Cancel</button>
+        <button type="button" class="btn primary" id="exportDownload">Download</button>
+      </div>
+    </div>
+
     <div id="toast" class="toast" role="status"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
