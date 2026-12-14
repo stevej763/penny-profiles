@@ -26,6 +26,7 @@ import { pk } from './pk';
 import { ph } from './ph';
 import { ng } from './ng';
 import { ve } from './ve';
+import { BASIC } from './basic';
 
 export const COUNTRIES: CountryModule[] = [
   gb,
@@ -34,6 +35,7 @@ export const COUNTRIES: CountryModule[] = [
   ae, sa, il, ir, ng,
   ...ASIA_PACIFIC, kr, pk, ph,
   ...AMERICAS.slice(0, 1), ca, ...AMERICAS.slice(1), ve,
+  ...BASIC,
 ];
 
 export function getCountry(code: string): CountryModule {

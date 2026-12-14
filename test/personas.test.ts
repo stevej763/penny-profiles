@@ -155,3 +155,37 @@ describe('batch 4 identifiers', () => {
     expect(nationalities.size).toBeGreaterThanOrEqual(4);
   });
 });
+
+describe('basic tier', () => {
+  // Territories that use another country's IBAN format (French overseas, Åland) are left out.
+  const TERRITORIES = new Set(['AX', 'BL', 'GF', 'GP', 'MF', 'MQ', 'NC', 'PF', 'PM', 'RE', 'TF', 'WF', 'YT']);
+
+  it('covers every country in the SWIFT IBAN registry', () => {
+    const specs = ibantools.getCountrySpecifications();
+    const registry = Object.entries(specs)
+      .filter(([cc, s]) => s.chars && s.IBANRegistry && !TERRITORIES.has(cc))
+      .map(([cc]) => cc);
+    const have = new Set(COUNTRIES.map((c) => c.code));
+    expect(registry.filter((cc) => !have.has(cc))).toEqual([]);
+  });
+
+  it('marks basic personas with a note and leaves out identity documents', () => {
+    for (const c of COUNTRIES.filter((x) => x.basic)) {
+      const p = generatePersona(c.code, {}, 1);
+      expect(p.notes?.[0], c.code).toMatch(/^Basic profile/);
+      expect(p.identity).toEqual([]);
+      expect(p.bank.international.map((f) => f.label)).toEqual(['IBAN', 'BIC / SWIFT']);
+    }
+  });
+
+  it('IS IBANs embed a valid kennitala for the persona', () => {
+    for (const p of personas('IS')) {
+      const kt = ibantools.electronicFormatIBAN(field(p, 'IBAN'))!.slice(16, 26);
+      const sum = [3, 2, 7, 6, 5, 4, 3, 2].reduce((s, w, i) => s + w * Number(kt[i]), 0);
+      expect((11 - (sum % 11)) % 11, kt).toBe(Number(kt[8]));
+      const [y, m, d] = p.dateOfBirth.split('-');
+      expect(kt.slice(0, 6)).toBe(d + m + y.slice(2));
+      expect(kt[9]).toBe(y.startsWith('19') ? '9' : '0');
+    }
+  });
+});

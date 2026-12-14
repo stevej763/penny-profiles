@@ -55,6 +55,18 @@ const POSTCODE: Record<string, RegExp | null> = {
   GR: /^\d{3} \d{2}$/, UA: /^\d{5}$/, BY: /^\d{6}$/, IL: /^\d{7}$/, KR: /^\d{5}$/,
   HR: /^\d{5}$/, EE: /^\d{5}$/, TR: /^\d{5}$/, LU: /^L-\d{4}$/, SK: /^\d{3} \d{2}$/,
   CH: /^\d{4}$/, NO: /^\d{4}$/, PL: /^\d{2}-\d{3}$/, SE: /^\d{3} \d{2}$/,
+  // Basic-tier countries
+  AD: /^AD\d{3}$/, BG: /^\d{4}$/, CY: /^\d{4}$/, XK: /^\d{5}$/, LV: /^LV-\d{4}$/, LT: /^LT-\d{5}$/,
+  MT: /^[A-Z]{3} \d{4}$/, MC: /^980\d{2}$/, ME: /^\d{5}$/, SM: /^4789\d$/, SI: /^\d{4}$/, VA: /^00120$/,
+  AL: /^\d{4}$/, BA: /^\d{5}$/, CZ: /^\d{3} \d{2}$/, DK: /^\d{4}$/, FO: /^FO-\d{3}$/, GI: /^GX11 1AA$/,
+  GL: /^39\d{2}$/, HU: /^\d{4}$/, IS: /^\d{3}$/, LI: /^94\d{2}$/, MD: /^MD-\d{4}$/, MK: /^\d{4}$/,
+  RO: /^\d{6}$/, RS: /^\d{5}$/,
+  AZ: /^AZ\d{4}$/, GE: /^\d{4}$/, KZ: /^\d{6}$/,
+  BH: null, EG: /^\d{5}$/, IQ: /^\d{5}$/, JO: /^\d{5}$/, KW: /^\d{5}$/, LB: /^\d{4} \d{4}$/, LY: null,
+  MR: null, MU: /^\d{5}$/, OM: /^\d{3}$/, PS: null, QA: null, ST: null, SC: null, SO: null, SD: /^\d{5}$/,
+  TN: /^\d{4}$/, YE: null,
+  CR: /^\d{5}$/, DO: /^\d{5}$/, SV: /^\d{4}$/, GT: /^\d{5}$/, NI: /^\d{5}$/, LC: null, VG: /^VG\d{4}$/,
+  MN: /^\d{5}$/, TL: null,
 };
 
 describe.each(COUNTRIES.map((c) => c.code))('%s structured address', (code) => {

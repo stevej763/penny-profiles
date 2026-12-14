@@ -81,6 +81,8 @@ export interface CountryModule {
   flag: string;
   currency: string;
   group: string;
+  /** Basic tier: a valid IBAN and BIC, but no domestic account details or identity documents. */
+  basic?: boolean;
   /** Names of the banks this country can generate accounts for, in pick order. */
   banks: readonly string[];
   generate(rng: Rng, options: Required<GenerateOptions>): PersonaBody;

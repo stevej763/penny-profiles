@@ -162,7 +162,7 @@ function renderCountryList(): void {
       return `<li role="presentation"><div class="group-label" id="cg-${gi}">${esc(g)}</div><ul role="group" aria-labelledby="cg-${gi}">${items
         .map(
           (c) =>
-            `<li role="option" id="opt-${esc(c.code)}" data-code="${esc(c.code)}" aria-selected="${c.code === countryCode}"${c === comboMatches[comboActive] ? ' class="active"' : ''}>${chip(c.code)}<span class="combo-name">${esc(c.name)}</span><span class="combo-cur">${esc(c.currency)}</span></li>`,
+            `<li role="option" id="opt-${esc(c.code)}" data-code="${esc(c.code)}" aria-selected="${c.code === countryCode}"${c === comboMatches[comboActive] ? ' class="active"' : ''}>${chip(c.code)}<span class="combo-name">${esc(c.name)}</span>${c.basic ? '<span class="basic-tag">Basic</span>' : ''}<span class="combo-cur">${esc(c.currency)}</span></li>`,
         )
         .join('')}</ul></li>`;
     }).join('') || '<li role="presentation" class="combo-empty">No matching country</li>';
@@ -433,10 +433,12 @@ function identityCard(p: Persona, nativeNotice: boolean): string {
       return `<div class="well id-doc"><span class="id-label">${labelHtml(f.label, code)}</span>${value}${f.check ? checkBadge(f.check) : ''}</div>`;
     })
     .join('');
-  const aside = nativeNotice
+  const aside = !p.identity.length
+    ? '<p class="hint">This country has a basic profile, so there are no identity documents yet.</p>'
+    : nativeNotice
     ? '<p class="native-notice">Native script on. Switch to Latin to romanise names, the branch and the address for systems that only take ASCII.</p>'
     : '<p class="hint">Click any value on this page to copy it. Ticks name the rule the value is built to pass.</p>';
-  const preview = p.identity[0] ? splitLabel(p.identity[0].label).main : '';
+  const preview = p.identity[0] ? splitLabel(p.identity[0].label).main : 'None';
   return detailCard('identity', 'Identity documents', preview, `<div class="id-docs">${docs}</div>${aside}`);
 }
 

@@ -314,6 +314,15 @@ body.rail-open .rail-toggle { display: none; }
 [role='option']:hover .combo-cur, [role='option'].active .combo-cur { color: var(--ink-2); }
 [role='option'][aria-selected='true'] .combo-name { font-weight: 700; }
 .combo-empty { padding: 12px 8px; color: var(--ink-2); }
+.basic-tag {
+  padding: 0 6px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
 
 .select-wrap { position: relative; display: block; }
 .select-wrap select { appearance: none; width: 200px; max-width: 100%; padding-right: 36px; }
@@ -433,6 +442,9 @@ body.rail-open .rail-toggle { display: none; }
 .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* A group with more than two tiles fills the row on its own. */
 .group:has(.tiles.two) { grid-column: 1 / -1; }
+/* Basic profiles have only international details: give them the full width, IBAN first and wider. */
+.group:only-child { grid-column: 1 / -1; }
+.group:only-child .tiles:not(.two) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 
 /* ---------------------------------------------------------------- copy tile */
 
@@ -700,6 +712,7 @@ body.rail-open .rail-toggle { display: none; }
 
 @media (max-width: 900px) {
   .groups { grid-template-columns: minmax(0, 1fr); }
+  .group:only-child .tiles:not(.two) { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {
